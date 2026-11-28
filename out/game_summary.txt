@@ -1,8 +1,8 @@
 THE LAST TRAIN - GAME SUMMARY
 Result: DEFEAT
 Score: 60 (best possible is 520)
-Remaining energy: 77
-Remaining time: 84
+Remaining energy: 78
+Remaining time: 35
 Master Key collected: YES
 Clue digit 4 found: YES
 Clue digit 2 found: NO
