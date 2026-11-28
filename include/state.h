@@ -9,6 +9,9 @@ const char CONN_DOOR        = 'D'; // Ordinary door
 const char CONN_WINDOW      = 'W'; // Window traversal
 const char CONN_LOCKED_DOOR = 'L'; // Locked door (requires Master Key)
 const char CONN_SOLID_WALL  = '#'; // Wall partition (impassable)
+const char CONN_STAIRS      = 'S'; // Staircase between floors
+const char CONN_LIFT1       = '1'; // Lift 1 (floors 1 and 2)
+const char CONN_LIFT2       = '2'; // Lift 2 (floors 2, 4 and 5)
 
 // Entity / Item Character Symbols (Stored in 2D/3D char arrays)
 const char ENT_NONE             = ' ';
@@ -47,5 +50,6 @@ const int OBJ_TRAIN_PREPARED    = 13;
 const int OBJ_MISSION_WON       = 14;
 const int OBJ_MISSION_FAILED    = 15;
 const int NUM_OBJECTIVES        = 16;
+const int PLAYER_SELECTS = 0;
 
 #endif // STATE_H
