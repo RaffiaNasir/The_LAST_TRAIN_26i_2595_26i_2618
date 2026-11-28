@@ -6,6 +6,7 @@
 #include "util.h"
 #include<iostream>
 #include "level.h"
+using namespace std;
 
 
 
@@ -14,8 +15,8 @@ const int PANEL_FLOOR   = 3;   // Control Panel is in F3-R4
 const int PANEL_ROOM    = 4;
 const int CABINET_FLOOR = 5;   // Cabinet is in F5-R1
 const int CABINET_ROOM  = 1;
-const int TRAIN_FLOOR   = 1;   // the train is in F1-R1
-const int TRAIN_ROOM    = 1;
+const int TRAIN_FLOOR   = 5;   // the train is in F5-R2 (Train Boarding Platform)
+const int TRAIN_ROOM    = 2;
 const int EMERGENCY_TRIPS_FROM_CARD = 3;
 
 // =====================================================================
@@ -60,13 +61,13 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
     // TODO 1: the target room must exist
     if (targetFloor < 1 || targetFloor > NUM_FLOORS ||
         targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR) {
-        std::cout << "There is no such room.\n";
+        cout << "There is no such room.\n";
         return false;
     }
 
     // TODO 2: we are already in that room
     if (targetFloor == currentFloor && targetRoom == currentRoom) {
-        std::cout << "You are already in that room.\n";
+        cout << "You are already in that room.\n";
         return false;
     }
 
@@ -76,14 +77,14 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
     // TODO 4: are the two rooms joined?
     if (!isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom,
                              horizontalConn, connType)) {
-        std::cout << "There is no direct way to that room.\n";
+        cout << "There is no direct way to that room.\n";
         return false;
     }
 
     // TODO 5: are we allowed to go there?
     if (!canTraverse(targetFloor, targetRoom, connType, inventory, inventoryCount,
                      emergencyTripsLeft, lift2Operational)) {
-        std::cout << "That way is blocked.\n";
+        cout << "That way is blocked.\n";
         return false;
     }
 
@@ -124,7 +125,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
     currentRoom = targetRoom;
 
     // TODO 13: tell the player
-    std::cout << "You moved to F" << currentFloor << "-R" << currentRoom << ".\n";
+    cout << "You moved to F" << currentFloor << "-R" << currentRoom << ".\n";
 
     // TODO 14
     return true;
@@ -158,21 +159,21 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
         if (symbol == ENT_CLUE_4 && !objectives[OBJ_CLUE_4]) {
             objectives[OBJ_CLUE_4] = true;
             applyScoreDelta(score, SCORE_CLUE_FOUND);
-            std::cout << "You found clue digit 4!\n";
+            cout << "You found clue digit 4!\n";
         }
 
         // TODO 6: clue 2
         if (symbol == ENT_CLUE_2 && !objectives[OBJ_CLUE_2]) {
             objectives[OBJ_CLUE_2] = true;
             applyScoreDelta(score, SCORE_CLUE_FOUND);
-            std::cout << "You found clue digit 2!\n";
+            cout << "You found clue digit 2!\n";
         }
 
         // TODO 7: clue 7
         if (symbol == ENT_CLUE_7 && !objectives[OBJ_CLUE_7]) {
             objectives[OBJ_CLUE_7] = true;
             applyScoreDelta(score, SCORE_CLUE_FOUND);
-            std::cout << "You found clue digit 7!\n";
+            cout << "You found clue digit 7!\n";
         }
     }
 
@@ -210,39 +211,43 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
 
     // TODO 4: the item is not in this room
     if (foundIndex == -1) {
-        std::cout << "That item is not here.\n";
+        cout << "That item is not here.\n";
         return false;
     }
 
     // TODO 5: these can not be picked up
     if (itemSymbol == ENT_CONTROL_PANEL || itemSymbol == ENT_CLUE_4 ||
         itemSymbol == ENT_CLUE_2 || itemSymbol == ENT_CLUE_7) {
-        std::cout << "You cannot pick that up.\n";
+        cout << "You cannot pick that up.\n";
         return false;
     }
 
     // TODO 6: the passenger needs the Medical Kit
     if (itemSymbol == ENT_PASSENGER && !hasItem(inventory, inventoryCount, ENT_MEDICAL_KIT)) {
-        std::cout << "You need a Medical Kit to help the passenger.\n";
+        cout << "You need a Medical Kit to help the passenger.\n";
         return false;
     }
 
     // TODO 7: the cat needs the Cat Carrier
     if (itemSymbol == ENT_CAT && !hasItem(inventory, inventoryCount, ENT_CAT_CARRIER)) {
-        std::cout << "You need the Cat Carrier for the cat.\n";
+        cout << "You need the Cat Carrier for the cat.\n";
         return false;
     }
 
     // TODO 8: the train key needs the cabinet to be unlocked
     if (itemSymbol == ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED]) {
-        std::cout << "The cabinet is still locked.\n";
+        cout << "The cabinet is still locked.\n";
         return false;
     }
 
-    // TODO 9: passenger and cat do not use the bag. Everything else does.
-    bool goesInBag = (itemSymbol != ENT_PASSENGER && itemSymbol != ENT_CAT);
+    // TODO 9: passenger and cat do not use the bag.
+    // Energy Pack, Toolkit and Token give their bonus at once, so they do not use the bag too.
+    bool isBonusItem = (itemSymbol == ENT_ENERGY_PACK ||
+                        itemSymbol == ENT_EMERGENCY_TOOLKIT ||
+                        itemSymbol == ENT_OBSERVATION_TOKEN);
+    bool goesInBag = (itemSymbol != ENT_PASSENGER && itemSymbol != ENT_CAT && !isBonusItem);
     if (goesInBag && inventoryCount >= MAX_INVENTORY_CAPACITY) {
-        std::cout << "Your bag is full.\n";
+        cout << "Your bag is full.\n";
         return false;
     }
 
@@ -250,6 +255,17 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
 
     // TODO 10: pay the cost
     applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
+
+    // TODO 10b: the bonus items work immediately
+    if (itemSymbol == ENT_ENERGY_PACK) {
+        applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
+    }
+    if (itemSymbol == ENT_EMERGENCY_TOOLKIT) {
+        applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
+    }
+    if (itemSymbol == ENT_OBSERVATION_TOKEN) {
+        applyResourceDelta(energy, time, 0, BONUS_OBSERVATION_TOKEN);
+    }
 
     // TODO 11: put it in the bag
     if (goesInBag) {
@@ -291,7 +307,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
     }
 
     // TODO 14: tell the player
-    std::cout << "You collected: " << getEntityName(itemSymbol) << ".\n";
+    cout << "You collected: " << getEntityName(itemSymbol) << ".\n";
 
     // TODO 15
     return true;
@@ -307,66 +323,43 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
 
     // TODO 1: we must have the item
     if (!hasItem(inventory, inventoryCount, itemSymbol)) {
-        std::cout << "You do not have that item.\n";
+        cout << "You do not have that item.\n";
         return false;
-    }
-
-    // TODO 2: Energy Pack
-    if (itemSymbol == ENT_ENERGY_PACK) {
-        applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-        applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
-        removeItem(inventory, inventoryCount, itemSymbol);
-        std::cout << "You used the Energy Pack.\n";
-        return true;
-    }
-
-    // TODO 3: Emergency Toolkit
-    if (itemSymbol == ENT_EMERGENCY_TOOLKIT) {
-        applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-        applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
-        removeItem(inventory, inventoryCount, itemSymbol);
-        std::cout << "You used the Emergency Toolkit.\n";
-        return true;
-    }
-
-    // TODO 4: Observation Token (gives time)
-    if (itemSymbol == ENT_OBSERVATION_TOKEN) {
-        applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-        applyResourceDelta(energy, time, 0, BONUS_OBSERVATION_TOKEN);
-        removeItem(inventory, inventoryCount, itemSymbol);
-        std::cout << "You used the Observation Token.\n";
-        return true;
     }
 
     // TODO 5: Fuse (only in the control panel room)
     if (itemSymbol == ENT_FUSE) {
         if (currentFloor != PANEL_FLOOR || currentRoom != PANEL_ROOM) {
-            std::cout << "There is no control panel here.\n";
+            cout << "There is no control panel here.\n";
+            return false;
+        }
+        // install first, pay only if it worked
+        if (!installFuseControlPanel(inventory, inventoryCount, objectives, score)) {
             return false;
         }
         applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-        return installFuseControlPanel(inventory, inventoryCount, objectives, score);
+        return true;
     }
 
     // TODO 6: Train Key (prepares the train)
     if (itemSymbol == ENT_CABINET_TRAIN_KEY) {
         if (currentFloor != TRAIN_FLOOR || currentRoom != TRAIN_ROOM) {
-            std::cout << "The train is not in this room.\n";
+            cout << "The train is not in this room.\n";
             return false;
         }
         if (!objectives[OBJ_PASSENGER_RESCUED] || !objectives[OBJ_CAT_SECURED]) {
-            std::cout << "Save the passenger and the cat first.\n";
+            cout << "Save the passenger and the cat first.\n";
             return false;
         }
         applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
         objectives[OBJ_TRAIN_PREPARED] = true;
         applyScoreDelta(score, SCORE_PREPARE_TRAIN);
-        std::cout << "The train is ready!\n";
+        cout << "The train is ready!\n";
         return true;
     }
 
     // TODO 7: nothing matched
-    std::cout << "Nothing happens.\n";
+    cout << "Nothing happens.\n";
     return false;
 }
 
@@ -380,13 +373,13 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
 
     // TODO 1: we must be in the cabinet room
     if (currentFloor != CABINET_FLOOR || currentRoom != CABINET_ROOM) {
-        std::cout << "There is no cabinet here.\n";
+        cout << "There is no cabinet here.\n";
         return false;
     }
 
     // TODO 2: already open
     if (objectives[OBJ_CABINET_UNLOCKED]) {
-        std::cout << "The cabinet is already open.\n";
+        cout << "The cabinet is already open.\n";
         return false;
     }
 
@@ -408,7 +401,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
 
     // TODO 5: is the code right?
     if (!verifyCabinetCode(code, objectives)) {
-        std::cout << "Wrong code.\n";
+        cout << "Wrong code.\n";
         return false;
     }
 
@@ -419,7 +412,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
     applyScoreDelta(score, SCORE_CABINET_UNLOCK);
 
     // TODO 8
-    std::cout << "Cabinet unlocked! You can collect the Train Key now.\n";
+    cout << "Cabinet unlocked! You can collect the Train Key now.\n";
     return true;
 }
 
@@ -441,7 +434,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     const char* summaryFile = "out/game_summary.txt";
 
     // TODO 2
-    std::cout << "Type help to see the commands.\n";
+    cout << "Type help to see the commands.\n";
 
     // TODO 3: the loop
     while (true) {
@@ -455,9 +448,9 @@ void runSimulation(int& playerFloor, int& playerRoom,
                         inventory, inventoryCount, emergencyTripsLeft);
 
         // TODO 6: read the command word
-        std::cout << "> ";
-        std::cin.width(MAX_NAME_LEN);
-        if (!(std::cin >> command)) {
+        cout << "> ";
+        cin.width(MAX_NAME_LEN);
+        if (!(cin >> command)) {
             break;
         }
 
@@ -465,12 +458,12 @@ void runSimulation(int& playerFloor, int& playerRoom,
         if (stringEquals(command, "move")) {
             int targetFloor = 0;
             int targetRoom = 0;
-            if (std::cin >> targetFloor >> targetRoom) {
+            if (cin >> targetFloor >> targetRoom) {
                 handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom,
                                   energy, time, horizontalConn, inventory, inventoryCount,
                                   emergencyTripsLeft, lift2Operational);
             } else {
-                std::cout << "Usage: move <floor> <room>\n";
+                cout << "Usage: move <floor> <room>\n";
             }
         }
         // TODO 8: inspect
@@ -482,7 +475,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
         // TODO 9: collect
         else if (stringEquals(command, "collect")) {
             char symbol = ' ';
-            std::cin >> symbol;
+            cin >> symbol;
             bool worked = handleCollectCommand(symbol, playerFloor, playerRoom,
                                                energy, time, score, roomEntities,
                                                entityCounts[playerFloor - 1][playerRoom - 1],
@@ -494,20 +487,24 @@ void runSimulation(int& playerFloor, int& playerRoom,
         // TODO 10: use
         else if (stringEquals(command, "use")) {
             char symbol = ' ';
-            std::cin >> symbol;
+            cin >> symbol;
             handleUseCommand(symbol, playerFloor, playerRoom, energy, time, score,
                              inventory, inventoryCount, objectives);
         }
         // TODO 11: unlock
         else if (stringEquals(command, "unlock")) {
             char code[MAX_NAME_LEN];
-            std::cin.width(MAX_NAME_LEN);
-            if (std::cin >> code) {
-                handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score,
-                                           roomEntities,
-                                           entityCounts[playerFloor - 1][playerRoom - 1]);
+            cin.width(MAX_NAME_LEN);
+            if (cin >> code) {
+                bool unlocked = handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score,
+                                                           roomEntities,
+                                                           entityCounts[playerFloor - 1][playerRoom - 1]);
+                // entering the code is a puzzle action, so it costs energy and time
+                if (unlocked) {
+                    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                }
             } else {
-                std::cout << "Usage: unlock <code>\n";
+                cout << "Usage: unlock <code>\n";
             }
         }
         // TODO 12: save
@@ -515,9 +512,9 @@ void runSimulation(int& playerFloor, int& playerRoom,
             if (saveGameStateToFile(saveFile, playerFloor, playerRoom, energy, time, score,
                                     inventory, inventoryCount, objectives, emergencyTripsLeft,
                                     roomEntities, entityCounts)) {
-                std::cout << "Game saved.\n";
+                cout << "Game saved.\n";
             } else {
-                std::cout << "Save failed.\n";
+                cout << "Save failed.\n";
             }
         }
         // TODO 13: load
@@ -525,9 +522,9 @@ void runSimulation(int& playerFloor, int& playerRoom,
             if (loadGameStateFromFile(saveFile, playerFloor, playerRoom, energy, time, score,
                                       inventory, inventoryCount, objectives, emergencyTripsLeft,
                                       roomEntities, entityCounts)) {
-                std::cout << "Game loaded.\n";
+                cout << "Game loaded.\n";
             } else {
-                std::cout << "Load failed (game not changed).\n";
+                cout << "Load failed (game not changed).\n";
             }
         }
         // TODO 14: map, goals, help
@@ -538,13 +535,13 @@ void runSimulation(int& playerFloor, int& playerRoom,
             renderObjectivesChecklist(objectives);
         }
         else if (stringEquals(command, "help")) {
-            std::cout << "Commands:\n";
-            std::cout << "  move <floor> <room>\n";
-            std::cout << "  inspect\n";
-            std::cout << "  collect <symbol>\n";
-            std::cout << "  use <symbol>\n";
-            std::cout << "  unlock <code>\n";
-            std::cout << "  save, load, map, goals, help, quit\n";
+            cout << "Commands:\n";
+            cout << "  move <floor> <room>\n";
+            cout << "  inspect\n";
+            cout << "  collect <symbol>\n";
+            cout << "  use <symbol>\n";
+            cout << "  unlock <code>\n";
+            cout << "  save, load, map, goals, help, quit\n";
         }
         // TODO 15: quit
         else if (stringEquals(command, "quit")) {
@@ -552,12 +549,12 @@ void runSimulation(int& playerFloor, int& playerRoom,
         }
         // TODO 16: unknown word
         else {
-            std::cout << "Unknown command. Type help.\n";
+            cout << "Unknown command. Type help.\n";
         }
 
         // TODO 17: throw away the rest of the typed line
-        std::cin.clear();
-        std::cin.ignore(1000, '\n');
+        cin.clear();
+        cin.ignore(1000, '\n');
 
         // TODO 18: train is ready -> victory
         if (objectives[OBJ_TRAIN_PREPARED] && !objectives[OBJ_MISSION_WON]) {
@@ -584,9 +581,9 @@ void runSimulation(int& playerFloor, int& playerRoom,
 
     // TODO 23: final message
     if (victory) {
-        std::cout << "\n*** VICTORY! ***\n";
+        cout << "\n*** VICTORY! ***\n";
     } else {
-        std::cout << "\n*** DEFEAT ***\n";
+        cout << "\n*** DEFEAT ***\n";
     }
-    std::cout << "Final score: " << score << "\n";
+    cout << "Final score: " << score << "\n";
 }

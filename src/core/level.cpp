@@ -77,6 +77,10 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
                        int slot=entityCounts[row][room];
                        roomEntities[row][room][slot]=items[c];
                        entityCounts[row][room]++;
+                           if(items[c]==ENT_ENERGY_PACK && entityCounts[row][room] < MAX_ENTITIES_PER_ROOM){
+        roomEntities[row][room][entityCounts[row][room]]=items[c];
+        entityCounts[row][room]++;
+    }
 
             }
         }
