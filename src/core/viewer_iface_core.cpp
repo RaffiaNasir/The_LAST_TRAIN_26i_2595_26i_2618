@@ -11,32 +11,10 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      int inventoryCount, int emergencyTripsLeft) 
     {
     printHeader("THE LAST TRAIN");
+    cout << endl;
     cout << "Location: F" << playerFloor << "-R" << playerRoom << endl;
-    cout << "Energy [";
-    int fill= energy * 20 / MAX_ENERGY;
-    for (int i = 0; i < 20; i++)
-     {
-        if (i < filled) {
-            cout << "#";
-        } else {
-            cout << "-";
-        }
-    }
-    cout << "] " << energy << "/" << MAX_ENERGY << endl;
-    cout << "Time   [";
-    fill= time * 20 / MAX_TIME;
-    for (int i = 0; i < 20; i++) 
-    {
-        if (i < filled) 
-        {
-          cout << "#";
-        } 
-        else 
-        {
-          cout << "-";
-        }
-    }
-    cout << "] " << time << "/" << MAX_TIME << endl;
+    cout << "Energy: " << energy << "/" << MAX_ENERGY << endl;
+    cout << "Time: "<< time << "/" << MAX_TIME << endl;
     cout << "Score: " << score << endl;
     cout << "Emergency trips left: " << emergencyTripsLeft << endl;
     cout << "Inventory: ";
@@ -60,9 +38,10 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 
 void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                       int entityCount);
- {                       const char* roomNames[NUM_FLOORS][ROOMS_PER_FLOOR] = 
-    {
+                       int entityCount)
+ {                      
+ 
+        const char* roomNames[NUM_FLOORS][ROOMS_PER_FLOOR] = {
         {"Entrance Lobby", "Reception", "Waiting Area", "Utility Room"},
         {"Lounge", "Archive", "Lab", "Meeting Room"},
         {"Stairwell Annex", "Security Vestibule", "Animal Room", "Control Room"},
@@ -76,9 +55,9 @@ void renderRoomDetails(int floor, int room,
         cout << "Invalid floor or room." << endl;
         return;
     }
-
+    cout << endl;
     printHeader("ROOM DETAILS");
-
+    cout << endl;
     cout << "F" << floor << "-R" << room << " ";
     cout << roomNames[floor - 1][room - 1] << endl;
 
@@ -96,10 +75,11 @@ void renderRoomDetails(int floor, int room,
     }
 }
 
-void renderAsciiBuilding(int playerFloor, int playerRoom);
-{
-     printHeader("BUILDING MAP");
+void renderAsciiBuilding(int playerFloor, int playerRoom)
 
+{    cout << endl;
+     printHeader("BUILDING MAP");
+     cout << endl;
     for (int floor = NUM_FLOORS; floor >= 1; floor--) 
     {
         cout << "F" << floor << "   ";
@@ -120,10 +100,9 @@ void renderAsciiBuilding(int playerFloor, int playerRoom);
     cout << "     R1  R2  R3  R4" << endl;
     cout << "[@] = Your current location" << endl;
 }
-void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]);
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
  {
-    const char* objectives[NUM_OBJECTIVES] = 
-    {
+    const char* Objectives[NUM_OBJECTIVES] = {
         "Master Key collected",
         "Clue 4 collected",
         "Clue 2 collected",
@@ -154,7 +133,7 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]);
             cout << "[ ] ";
         }
 
-        cout << objectiveNames[i] << endl;
+        cout << Objectives[i] << endl;
     }
 }
-#endif // VIEWER_IFACE_H
+

@@ -1,0 +1,22 @@
+THE LAST TRAIN - GAME SUMMARY
+Result: DEFEAT
+Score: 60 (best possible is 520)
+Remaining energy: 77
+Remaining time: 84
+Master Key collected: YES
+Clue digit 4 found: YES
+Clue digit 2 found: NO
+Clue digit 7 found: NO
+Cabinet unlocked: NO
+Train Key acquired: NO
+Fuse collected: YES
+Fuse installed: YES
+Lift Pass collected: YES
+Lift 2 active: YES
+Passenger rescued: NO
+Cat Carrier collected: NO
+Cat secured: NO
+Train prepared: NO
+Mission won: NO
+Mission failed: YES
+Goals finished: 7 out of 16

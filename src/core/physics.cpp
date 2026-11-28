@@ -1,19 +1,20 @@
 #include "physics.h"
 #include "util.h"
+#include "config.h"
+#include "state.h"
 
 // Movement validation and resource adjustments without structures
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                         char& outConnType);
+                         char& outConnType)
 {                        
  if (fromF < 1 || toF > NUM_FLOORS || fromR < 1 || toR > ROOMS_PER_FLOOR || fromF > NUM_FLOORS || toF < 1 || toR < 1 || fromR > ROOMS_PER_FLOOR)
   return false;
- if (fromF == toF)
-  return false;
- if(fromR == toR)
-  return false;
-  if (fromF == toF) 
+ if (fromF == toF && fromR == toR)
   {
+  return false;
+  }
+  if (fromF == toF) {
     int roomDiff = fromR - toR;
     if (roomDiff != 1 && roomDiff != -1)
      {
@@ -41,6 +42,7 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
        }
       if (fromF - toF == 1 || toF - fromF == 1) 
        {
+         
          if (lowerFloor == 1 || lowerFloor == 2 || lowerFloor == 4) 
          {
            outConnType = CONN_STAIRS;
@@ -68,12 +70,14 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
     return false;
 }
 
-}
 
 bool canTraverse(int targetFloor, int targetRoom, char connType,
                  const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
-                 int emergencyTripsLeft, bool lift2Operational);
+                 int emergencyTripsLeft, bool lift2Operational)
+
 {
+  (void) targetFloor;
+  (void) targetRoom;
  if (connType == CONN_LOCKED_DOOR)
   {
     if (hasItem(inventory, inventoryCount, ENT_MASTER_KEY))
@@ -101,24 +105,24 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
      }
     return false;
 }
-void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime);
+void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime)
 {
   energy = energy + deltaEnergy;
   time = time + deltaTime;
-  energy = clampInt(energy, 0, MAX_ENERGY)
-  time = clampInt(time, 0, MAX_TIME)
+  energy = clampInt(energy, 0, MAX_ENERGY);
+  time = clampInt(time, 0, MAX_TIME);
 }
-void applyScoreDelta(int& score, int deltaScore);
+void applyScoreDelta(int& score, int deltaScore)
 {
     score = score + deltaScore;
 }
 
-bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol);
+bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol)
 {
   int i=0; 
   while(i < inventoryCount)
     {
-        if(inventory[i]) == itemSymbol;
+        if(inventory[i] == itemSymbol)
       {
           return true;
       }
@@ -126,7 +130,7 @@ bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, c
     }
     return false;
 }
-bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
+bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
 {
     if(inventoryCount >= MAX_INVENTORY_CAPACITY)
     {
@@ -140,10 +144,10 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char i
     }
     
 }
-bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
+bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
 {
     int item = -1;
-    for(int i=0; i<inventorycount; i++)
+    for(int i=0; i<inventoryCount; i++)
     {
         if (inventory [i] == itemSymbol)
         {
@@ -155,7 +159,7 @@ bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, cha
     {
         return false;
     }
-    inventory[item]==inventory[inventoryCount - 1];
+    inventory[item]=inventory[inventoryCount - 1];
     inventoryCount--;
     return true;
 

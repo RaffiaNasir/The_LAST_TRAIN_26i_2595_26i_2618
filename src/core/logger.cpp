@@ -15,7 +15,6 @@ bool saveGameStateToFile(const char* filename,
 ofstream file(filename);
 if(!file){
     return false;
-
 }
 if(inventoryCount<0 || inventoryCount>MAX_INVENTORY_CAPACITY){
     return false;
