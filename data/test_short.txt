@@ -1,0 +1,5 @@
+move 1 2
+inspect
+collect <
+save
+quit

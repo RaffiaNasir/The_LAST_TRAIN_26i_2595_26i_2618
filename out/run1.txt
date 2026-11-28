@@ -1,0 +1,172 @@
+===========================================
+ THE LAST TRAIN - SIMULATION INITIALIZED   
+===========================================
+[2J[H===================================
+ THE LAST TRAIN
+===================================
+
+Location: F1-R1
+Energy: 100/100
+Time: 50/100
+Score: 0
+Emergency trips left: 0
+Inventory: Empty
+
+===================================
+ BUILDING MAP
+===================================
+
+F5   [ ] [ ] [ ] [ ] 
+F4   [ ] [ ] [ ] [ ] 
+F3   [ ] [ ] [ ] [ ] 
+F2   [ ] [ ] [ ] [ ] 
+F1   [@] [ ] [ ] [ ] 
+     R1  R2  R3  R4
+[@] = Your current location
+
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R1 Entrance Lobby
+This room is empty.
+
+Enter command: You moved to F1-R2.
+[2J[H===================================
+ THE LAST TRAIN
+===================================
+
+Location: F1-R2
+Energy: 97/100
+Time: 48/100
+Score: 0
+Emergency trips left: 0
+Inventory: Empty
+
+===================================
+ BUILDING MAP
+===================================
+
+F5   [ ] [ ] [ ] [ ] 
+F4   [ ] [ ] [ ] [ ] 
+F3   [ ] [ ] [ ] [ ] 
+F2   [ ] [ ] [ ] [ ] 
+F1   [ ] [@] [ ] [ ] 
+     R1  R2  R3  R4
+[@] = Your current location
+
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R2 Reception
+Items in this room:
+- < - Master Key
+
+Enter command: 
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R2 Reception
+Items in this room:
+- < - Master Key
+[2J[H===================================
+ THE LAST TRAIN
+===================================
+
+Location: F1-R2
+Energy: 96/100
+Time: 47/100
+Score: 0
+Emergency trips left: 0
+Inventory: Empty
+
+===================================
+ BUILDING MAP
+===================================
+
+F5   [ ] [ ] [ ] [ ] 
+F4   [ ] [ ] [ ] [ ] 
+F3   [ ] [ ] [ ] [ ] 
+F2   [ ] [ ] [ ] [ ] 
+F1   [ ] [@] [ ] [ ] 
+     R1  R2  R3  R4
+[@] = Your current location
+
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R2 Reception
+Items in this room:
+- < - Master Key
+
+Enter command: You collected: Master Key.
+[2J[H===================================
+ THE LAST TRAIN
+===================================
+
+Location: F1-R2
+Energy: 95/100
+Time: 46/100
+Score: 10
+Emergency trips left: 0
+Inventory: < - Master Key
+
+===================================
+ BUILDING MAP
+===================================
+
+F5   [ ] [ ] [ ] [ ] 
+F4   [ ] [ ] [ ] [ ] 
+F3   [ ] [ ] [ ] [ ] 
+F2   [ ] [ ] [ ] [ ] 
+F1   [ ] [@] [ ] [ ] 
+     R1  R2  R3  R4
+[@] = Your current location
+
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R2 Reception
+This room is empty.
+
+Enter command: [+] Game saved.
+[2J[H===================================
+ THE LAST TRAIN
+===================================
+
+Location: F1-R2
+Energy: 95/100
+Time: 46/100
+Score: 10
+Emergency trips left: 0
+Inventory: < - Master Key
+
+===================================
+ BUILDING MAP
+===================================
+
+F5   [ ] [ ] [ ] [ ] 
+F4   [ ] [ ] [ ] [ ] 
+F3   [ ] [ ] [ ] [ ] 
+F2   [ ] [ ] [ ] [ ] 
+F1   [ ] [@] [ ] [ ] 
+     R1  R2  R3  R4
+[@] = Your current location
+
+===================================
+ ROOM DETAILS
+===================================
+
+F1-R2 Reception
+This room is empty.
+
+Enter command: 
+========== GAME SUMMARY ==========
+Final Score: 10
+Remaining Energy: 95
+Remaining Time: 46
+Mission Status: FAILED
