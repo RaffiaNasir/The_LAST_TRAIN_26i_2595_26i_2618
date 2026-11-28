@@ -12,7 +12,25 @@ This project strictly follows primitive procedural programming concepts:
 - `docs/`: Blueprint diagrams (`Project_Diagram.jpg`) and documentation.
 
 ## Build Instructions (g++ C++17)
+Run from the main project folder:
 ```bash
 g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 ./last_train
 ```
+
+## Commands inside the game
+move <floor> <room>, inspect, collect <symbol>, use <symbol>,
+unlock <code>, save, load, map, goals, help, quit
+
+## Check that the game is deterministic
+Run the same commands twice and compare the results:
+```bash
+./last_train < data/test_commands.txt > out/run1.txt
+./last_train < data/test_commands.txt > out/run2.txt
+diff out/run1.txt out/run2.txt
+```
+If `diff` prints nothing, both runs are identical.
+
+## Output files
+- `out/savegame.txt` - saved game
+- `out/game_summary.txt` - final report
