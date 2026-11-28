@@ -16,7 +16,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
     int fill= energy * 20 / MAX_ENERGY;
     for (int i = 0; i < 20; i++)
      {
-        if (i < filled) {
+        if (i < fill) {
             cout << "#";
         } else {
             cout << "-";
@@ -27,7 +27,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
     fill= time * 20 / MAX_TIME;
     for (int i = 0; i < 20; i++) 
     {
-        if (i < filled) 
+        if (i < fill) 
         {
           cout << "#";
         } 
