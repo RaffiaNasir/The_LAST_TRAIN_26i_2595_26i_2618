@@ -1,0 +1,8 @@
+help
+inspect
+move 1 2
+inspect
+collect <
+goals
+save
+quit
