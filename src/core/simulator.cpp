@@ -4,6 +4,8 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include "util.h"
+#include<iostream>
+#include "level.h"
 
 
 
