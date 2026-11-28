@@ -3,6 +3,6 @@ inspect
 move 1 2
 inspect
 collect <
-goals
+objectives
 save
 quit
