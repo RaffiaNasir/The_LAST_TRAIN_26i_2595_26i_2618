@@ -1,0 +1,22 @@
+THE LAST TRAIN - GAME SUMMARY
+Result: VICTORY
+Score: 250 (best possible is 520)
+Remaining energy: 80
+Remaining time: 40
+Master Key collected: YES
+Clue digit 4 found: YES
+Clue digit 2 found: NO
+Clue digit 7 found: NO
+Cabinet unlocked: NO
+Train Key acquired: NO
+Fuse collected: YES
+Fuse installed: NO
+Lift Pass collected: NO
+Lift 2 active: NO
+Passenger rescued: NO
+Cat Carrier collected: NO
+Cat secured: NO
+Train prepared: NO
+Mission won: NO
+Mission failed: NO
+Goals finished: 3 out of 16

@@ -1,0 +1,7 @@
+*.o
+last_train
+test_level
+test_logger
+test_state
+test_util
+scratch/
