@@ -419,7 +419,14 @@ void runSimulation(int& playerFloor, int& playerRoom,
 
         renderDashboard(playerFloor, playerRoom, energy, time, score,
                         inventory, inventoryCount, emergencyTripsLeft);
-
+                 cout << endl;
+        ifstream file("data/map.txt");
+        string line ;
+        while(getline(file,line))
+        {
+         cout << line << "\n";
+         }
+         cout << endl;
         renderAsciiBuilding(playerFloor, playerRoom);
 
         renderRoomDetails(playerFloor, playerRoom, roomEntities,
