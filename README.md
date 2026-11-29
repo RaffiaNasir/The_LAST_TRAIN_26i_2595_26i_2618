@@ -22,7 +22,7 @@ This project strictly follows primitive procedural programming concepts:
 - `src/core/`: Modular implementation files.
 - `data/`: Building map (`building.txt`), configuration (`initial-state.txt`) and test commands (`test_commands.txt`).
 - `out/`: Runtime save states (`savegame.txt`) and session summary reports (`game_summary.txt`).
-- `docs/`: Blueprint diagrams (`Project_Diagram.jpg`) and documentation.
+- `docs/`: Architecture diagram (`Project_Diagram.jpg`), game loop flowchart (`Flowchart.png`) and console screenshot (`ConsoleUI.png`).
 
 ## Who wrote which file
 - `level.cpp` (map and initial state loading), `logger.cpp` (save, load and summary report), `simulator.cpp` (game rules and game loop), `util.cpp` (helper functions): Hassaan
@@ -41,7 +41,8 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 - `collect <symbol>` - pick up an item
 - `use <symbol>` - use an item (Fuse, Train Key)
 - `unlock <code>` - enter the cabinet code
-- `save`, `load`, `map`, `goals`, `help`, `quit`
+- `board` - board the train (at F5-R2)
+- `status`, `objectives`, `save`, `load`, `help`, `quit`
 
 ## Costs of actions
 | Action | Energy | Time |
@@ -58,8 +59,8 @@ Invalid or rejected actions cost nothing.
 ## Check that the game is deterministic
 Run the same commands twice and compare the results:
 ```bash
-./last_train < data/test_commands.txt > out/run1.txt
-./last_train < data/test_commands.txt > out/run2.txt
+./last_train < data/test_short.txt > out/run1.txt
+./last_train < data/test_short.txt > out/run2.txt
 diff out/run1.txt out/run2.txt
 ```
 If `diff` prints nothing, both runs are identical.
