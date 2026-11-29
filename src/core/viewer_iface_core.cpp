@@ -76,30 +76,27 @@ void renderRoomDetails(int floor, int room,
 }
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
-
-{    cout << endl;
-     printHeader("BUILDING MAP");
-     cout << endl;
-    for (int floor = NUM_FLOORS; floor >= 1; floor--) 
+{
+  cout << " _______________ " << endl;
+  for (int i=NUM_FLOORS;i>=1; i--)
+  {
+    for (int j = 1; j<=ROOMS_PER_FLOOR; j++)
     {
-        cout << "F" << floor << "   ";
-        for (int room = 1; room <= ROOMS_PER_FLOOR; room++) 
-        {
-            if (floor == playerFloor && room == playerRoom) 
-            {
-                cout << "[@] ";
-            } else
-             {
-                cout << "[ ] ";
-             }
-        }
-
-        cout << endl;
+      if (i == playerFloor && j== playerRoom)
+      {
+        cout << "|_M_";
+      }
+      else
+      {
+        cout << "|___";
+      }
     }
-
-    cout << "     R1  R2  R3  R4" << endl;
-    cout << "[@] = Your current location" << endl;
+    cout << "| F" << i << endl;
+  }
+     cout << "  R1  R2  R3  R4" << endl;
 }
+
+    
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
  {
     const char* Objectives[NUM_OBJECTIVES] = {
